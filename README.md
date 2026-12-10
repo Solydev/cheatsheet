@@ -1,16 +1,10 @@
 # Solydev Cheatsheets
 
-Référentiels techniques publics, en français, avec commandes et termes techniques en anglais.
+[Docker — démarrer et réviser](docs/docker/index.md) · [Commandes](docs/docker/commands.md) · [Culture et playlist](docs/docker/culture.md)
 
-- [Docker — démarrer et réviser](docs/docker/index.md)
-- [Docker — commandes essentielles](docs/docker/commands.md)
-- [Docker — culture, vidéos et lectures](docs/docker/culture.md)
+Site : https://solydev.github.io/cheatsheet/ après activation de Pages.
 
-Site MkDocs : https://solydev.github.io/cheatsheet/ (après activation de GitHub Pages).
-
-Contenus génériques uniquement ; aucune information interne, aucun résultat individuel.
-
-## Développement local
+## Local
 
 ```sh
 python3 -m venv .venv
@@ -19,3 +13,5 @@ pip install -r requirements.txt
 mkdocs build --strict
 mkdocs serve
 ```
+
+GitHub Pages : Settings > Pages > Source : GitHub Actions, puis lancer le workflow Build and publish MkDocs. Contenu public générique, sans données internes ni individuelles.

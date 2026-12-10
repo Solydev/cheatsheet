@@ -1,0 +1,23 @@
+site_name: Solydev Cheatsheets
+site_url: https://solydev.github.io/cheatsheet/
+repo_url: https://github.com/Solydev/cheatsheet
+theme:
+  name: mkdocs
+  locale: fr
+plugins:
+  - search:
+      lang: [fr, en]
+markdown_extensions:
+  - admonition
+  - tables
+  - fenced_code
+nav:
+  - Accueil: index.md
+  - Docker:
+      - Fondamentaux: docker/index.md
+      - Commandes: docker/commands.md
+      - Dockerfile: docker/dockerfile.md
+      - Réseau et stockage: docker/network-storage.md
+      - Compose: docker/compose.md
+      - Diagnostic: docker/troubleshooting.md
+      - Culture et playlist: docker/culture.md

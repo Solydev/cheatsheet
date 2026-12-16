@@ -40,3 +40,30 @@ Utiliser un contexte de test et un nom/port libres. Le port est publié uniqueme
 4. Quelle différence entre `docker run` et `docker start` ?
 
 [Documentation officielle : parcours Docker](https://docs.docker.com/learn/paths/get-started-with-docker-containers/)
+
+## Le fil rouge : du code au service qui tourne
+
+```text
+Dockerfile + fichiers de build
+              | docker build
+              v
+            image ------- docker push/pull ------ registre
+              | docker run
+              v
+           conteneur  -----> processus principal
+              |
+              +-- couche d'écriture (propre à l'instance)
+              +-- montages éventuels (données externes)
+```
+
+- **Construire** une image n'exécute pas l'application en production.
+- **Lancer** une image crée une nouvelle instance, avec sa propre couche d'écriture.
+- **Arrêter** le conteneur n'efface pas cette couche ; le **supprimer** l'efface.
+- Un tag est un pointeur mutable : `latest` ne veut pas dire que l'image se met à jour toute seule. Un digest identifie un contenu spécifique.
+- Un conteneur utilise le noyau de l'hôte Linux, mais voit un espace isolé de processus, réseau, montages, etc. Les namespaces isolent et les cgroups comptabilisent/limitent les ressources ; les effets des limites dépendent de la configuration.
+
+### À toi de prédire
+
+Si deux conteneurs Ubuntu démarrent depuis la même image, et que l'un crée `/tmp/demo`, l'autre voit-il le fichier ? Non : chacun a sa couche d'écriture. Si le premier est arrêté puis redémarré, retrouve-t-il le fichier ? Oui, tant que c'est le même conteneur. S'il est supprimé et recréé : non, sauf si le fichier était dans un montage persistant.
+
+Lire ensuite [Réseau et stockage](network-storage.md), [Dockerfile](dockerfile.md), [Compose](compose.md) et [Administration](administration.md).

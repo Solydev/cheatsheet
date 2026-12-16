@@ -19,5 +19,6 @@ nav:
       - Dockerfile: docker/dockerfile.md
       - Réseau et stockage: docker/network-storage.md
       - Compose: docker/compose.md
+      - Administration et Portainer: docker/administration.md
       - Diagnostic: docker/troubleshooting.md
       - Culture et playlist: docker/culture.md
